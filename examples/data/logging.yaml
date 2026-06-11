@@ -1,0 +1,3 @@
+logging:
+  level: info
+  file: /var/log/my-service.log

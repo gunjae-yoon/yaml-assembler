@@ -1,0 +1,9 @@
+app:
+  name: my-service
+
+ref_lv1: !ref logging.yaml
+
+lv1:
+  ref_lv2: !ref database.yaml 
+
+nested: !ref logging.yaml
