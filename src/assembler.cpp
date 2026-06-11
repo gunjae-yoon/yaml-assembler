@@ -66,24 +66,24 @@ YAML::Node ResolveRefs(const YAML::Node& node, const std::filesystem::path& base
 
 // ── public API ───────────────────────────────────────────────────────────────
 
-YAML::Node Merge(const YAML::Node& base, const YAML::Node& overlay) { return DeepMerge(base, overlay); }
-
-YAML::Node Load(const std::filesystem::path& path) { return YAML::LoadFile(path.string()); }
-
-YAML::Node Load(std::span<const std::filesystem::path> paths) {
-  YAML::Node result;
-  for (const auto& p : paths) {
-    result = DeepMerge(result, YAML::LoadFile(p.string()));
-  }
-  return result;
+YAML::Node Merge(const YAML::Node& base, const YAML::Node& overlay) {
+  return DeepMerge(base, overlay);
 }
 
-YAML::Node LoadWithIncludes(const std::filesystem::path& path) {
+YAML::Node Load(const std::filesystem::path& path) {
   const auto canonical = std::filesystem::canonical(path);
   YAML::Node root = YAML::LoadFile(canonical.string());
 
   std::unordered_set<std::string> visited{canonical.string()};
   return ResolveRefs(root, canonical.parent_path(), visited);
+}
+
+YAML::Node Load(std::span<const std::filesystem::path> paths) {
+  YAML::Node result;
+  for (const auto& p : paths) {
+    result = DeepMerge(result, Load(p));
+  }
+  return result;
 }
 
 }  // namespace yaml_assembler

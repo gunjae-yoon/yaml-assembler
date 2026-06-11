@@ -11,14 +11,11 @@ namespace yaml_assembler {
 // scalars in overlay replace those in base.
 YAML::Node Merge(const YAML::Node& base, const YAML::Node& overlay);
 
-// Load a single YAML file.
+// Load a YAML file and resolve !import directives recursively.
 YAML::Node Load(const std::filesystem::path& path);
 
 // Load and deep-merge multiple YAML files in order (later files win).
+// Each file is fully resolved (including !import directives) before merging.
 YAML::Node Load(std::span<const std::filesystem::path> paths);
-
-// Load a YAML file and recursively resolve !import directives.
-// !import paths are resolved relative to the file that contains them.
-YAML::Node LoadWithIncludes(const std::filesystem::path& path);
 
 }  // namespace yaml_assembler

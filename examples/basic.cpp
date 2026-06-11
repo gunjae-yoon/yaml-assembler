@@ -23,7 +23,7 @@ int main() {
 
   // --- 3. Load with !import resolution ---
   {
-    auto root = yaml_assembler::LoadWithIncludes("data/root.yaml");
+    auto root = yaml_assembler::Load("data/root.yaml");
     std::cout << "=== with refs ===\n" << root << "\n\n";
   }
 }
