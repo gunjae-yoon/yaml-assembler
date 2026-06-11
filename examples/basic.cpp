@@ -5,11 +5,9 @@
 #include "yaml_assembler/assembler.hpp"
 
 int main() {
-  yaml_assembler::Assembler assembler;
-
   // --- 1. Load a single file ---
   {
-    auto node = assembler.Load("data/base.yaml");
+    auto node = yaml_assembler::Load("data/base.yaml");
     std::cout << "=== single load ===\n" << node << "\n\n";
   }
 
@@ -19,13 +17,13 @@ int main() {
         "data/base.yaml",
         "data/overlay.yaml",
     };
-    auto merged = assembler.Load(paths);
+    auto merged = yaml_assembler::Load(paths);
     std::cout << "=== merged ===\n" << merged << "\n\n";
   }
 
   // --- 3. Load with !ref resolution ---
   {
-    auto root = assembler.LoadWithIncludes("data/root.yaml");
+    auto root = yaml_assembler::LoadWithIncludes("data/root.yaml");
     std::cout << "=== with refs ===\n" << root << "\n\n";
   }
 }

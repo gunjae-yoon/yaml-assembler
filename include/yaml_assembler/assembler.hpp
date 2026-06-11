@@ -1,11 +1,9 @@
 #pragma once
 
-#include <yaml-cpp/yaml.h>
-
 #include <filesystem>
 #include <span>
-#include <string>
-#include <vector>
+
+#include <yaml-cpp/yaml.h>
 
 namespace yaml_assembler {
 
@@ -13,17 +11,14 @@ namespace yaml_assembler {
 // scalars in overlay replace those in base.
 YAML::Node Merge(const YAML::Node& base, const YAML::Node& overlay);
 
-class Assembler {
- public:
-  // Load a single YAML file.
-  YAML::Node Load(const std::filesystem::path& path);
+// Load a single YAML file.
+YAML::Node Load(const std::filesystem::path& path);
 
-  // Load and deep-merge multiple YAML files in order (later files win).
-  YAML::Node Load(std::span<const std::filesystem::path> paths);
+// Load and deep-merge multiple YAML files in order (later files win).
+YAML::Node Load(std::span<const std::filesystem::path> paths);
 
-  // Load a YAML file and recursively resolve !ref directives.
-  // !ref paths are resolved relative to the file that contains them.
-  YAML::Node LoadWithIncludes(const std::filesystem::path& path);
-};
+// Load a YAML file and recursively resolve !ref directives.
+// !ref paths are resolved relative to the file that contains them.
+YAML::Node LoadWithIncludes(const std::filesystem::path& path);
 
 }  // namespace yaml_assembler

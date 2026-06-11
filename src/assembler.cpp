@@ -72,11 +72,11 @@ YAML::Node Merge(const YAML::Node& base, const YAML::Node& overlay) {
   return DeepMerge(base, overlay);
 }
 
-YAML::Node Assembler::Load(const std::filesystem::path& path) {
+YAML::Node Load(const std::filesystem::path& path) {
   return YAML::LoadFile(path.string());
 }
 
-YAML::Node Assembler::Load(std::span<const std::filesystem::path> paths) {
+YAML::Node Load(std::span<const std::filesystem::path> paths) {
   YAML::Node result;
   for (const auto& p : paths) {
     result = DeepMerge(result, YAML::LoadFile(p.string()));
@@ -84,7 +84,7 @@ YAML::Node Assembler::Load(std::span<const std::filesystem::path> paths) {
   return result;
 }
 
-YAML::Node Assembler::LoadWithIncludes(const std::filesystem::path& path) {
+YAML::Node LoadWithIncludes(const std::filesystem::path& path) {
   const auto canonical = std::filesystem::canonical(path);
   YAML::Node root = YAML::LoadFile(canonical.string());
 
