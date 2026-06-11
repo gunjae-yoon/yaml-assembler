@@ -1,9 +1,9 @@
 #pragma once
 
+#include <yaml-cpp/yaml.h>
+
 #include <filesystem>
 #include <span>
-
-#include <yaml-cpp/yaml.h>
 
 namespace yaml_assembler {
 
