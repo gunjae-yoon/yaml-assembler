@@ -9,7 +9,7 @@ int main() {
 
   // --- 1. Load a single file ---
   {
-    auto node = assembler.load("data/base.yaml");
+    auto node = assembler.Load("data/base.yaml");
     std::cout << "=== single load ===\n" << node << "\n\n";
   }
 
@@ -19,13 +19,13 @@ int main() {
         "data/base.yaml",
         "data/overlay.yaml",
     };
-    auto merged = assembler.load(paths);
+    auto merged = assembler.Load(paths);
     std::cout << "=== merged ===\n" << merged << "\n\n";
   }
 
-  // --- 3. Load with !include resolution ---
+  // --- 3. Load with !ref resolution ---
   {
-    auto root = assembler.load_with_includes("data/root.yaml");
-    std::cout << "=== with includes ===\n" << root << "\n\n";
+    auto root = assembler.LoadWithIncludes("data/root.yaml");
+    std::cout << "=== with refs ===\n" << root << "\n\n";
   }
 }
