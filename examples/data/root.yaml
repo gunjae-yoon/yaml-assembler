@@ -7,3 +7,5 @@ lv1:
   ref_lv2: !import database.yaml 
 
 nested: !import logging.yaml
+
+value: !import value.yaml

@@ -8,3 +8,4 @@ configure_file(data/logging.yaml  ${CMAKE_CURRENT_BINARY_DIR}/data/logging.yaml 
 configure_file(data/nested.yaml   ${CMAKE_CURRENT_BINARY_DIR}/data/nested.yaml   COPYONLY)
 configure_file(data/overlay.yaml  ${CMAKE_CURRENT_BINARY_DIR}/data/overlay.yaml  COPYONLY)
 configure_file(data/root.yaml     ${CMAKE_CURRENT_BINARY_DIR}/data/root.yaml     COPYONLY)
+configure_file(data/value.yaml    ${CMAKE_CURRENT_BINARY_DIR}/data/value.yaml    COPYONLY)
