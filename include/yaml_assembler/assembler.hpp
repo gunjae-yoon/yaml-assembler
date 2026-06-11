@@ -17,8 +17,8 @@ YAML::Node Load(const std::filesystem::path& path);
 // Load and deep-merge multiple YAML files in order (later files win).
 YAML::Node Load(std::span<const std::filesystem::path> paths);
 
-// Load a YAML file and recursively resolve !ref directives.
-// !ref paths are resolved relative to the file that contains them.
+// Load a YAML file and recursively resolve !import directives.
+// !import paths are resolved relative to the file that contains them.
 YAML::Node LoadWithIncludes(const std::filesystem::path& path);
 
 }  // namespace yaml_assembler

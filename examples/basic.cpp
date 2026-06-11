@@ -21,7 +21,7 @@ int main() {
     std::cout << "=== merged ===\n" << merged << "\n\n";
   }
 
-  // --- 3. Load with !ref resolution ---
+  // --- 3. Load with !import resolution ---
   {
     auto root = yaml_assembler::LoadWithIncludes("data/root.yaml");
     std::cout << "=== with refs ===\n" << root << "\n\n";

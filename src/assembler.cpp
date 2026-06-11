@@ -25,16 +25,16 @@ YAML::Node DeepMerge(const YAML::Node& base, const YAML::Node& overlay) {
   return YAML::Clone(overlay);
 }
 
-// Resolve !ref tags recursively, guarding against cycles.
+// Resolve !import tags recursively, guarding against cycles.
 YAML::Node ResolveRefs(const YAML::Node& node,
                        const std::filesystem::path& base_dir,
                        std::unordered_set<std::string>& visited) {
-  if (node.IsScalar() && node.Tag() == "!ref") {
+  if (node.IsScalar() && node.Tag() == "!import") {
     const auto ref_path = base_dir / node.as<std::string>();
     const auto canonical = std::filesystem::canonical(ref_path).string();
 
     if (visited.contains(canonical)) {
-      throw std::runtime_error("yaml_assembler: circular !ref detected: " +
+      throw std::runtime_error("yaml_assembler: circular !import detected: " +
                                canonical);
     }
     visited.insert(canonical);
