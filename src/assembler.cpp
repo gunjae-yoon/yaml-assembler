@@ -66,9 +66,7 @@ YAML::Node ResolveRefs(const YAML::Node& node, const std::filesystem::path& base
 
 // ── public API ───────────────────────────────────────────────────────────────
 
-YAML::Node Merge(const YAML::Node& base, const YAML::Node& overlay) {
-  return DeepMerge(base, overlay);
-}
+YAML::Node Merge(const YAML::Node& base, const YAML::Node& overlay) { return DeepMerge(base, overlay); }
 
 YAML::Node Load(const std::filesystem::path& path) {
   const auto canonical = std::filesystem::canonical(path);
